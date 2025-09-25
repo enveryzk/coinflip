@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coin Flip Exchange</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: radial-gradient(circle at top, #0d1f24, #051214);
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            font-size: 22px;
+        }
+
+        .logo img {
+            width: 28px;
+            margin-right: 10px;
+        }
+
+        nav a {
+            margin: 0 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #3ee96f;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h1 {
+            font-size: 65px;
+            font-weight: 800;
+            color: white;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            margin-top: 25px;
+            font-size: 20px;
+            color: #d3d3d3;
+        }
+
+        .exchange-container {
+            max-width: 600px;
+            margin: 60px auto;
+            background: #0f2f32;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            text-align: center;
+        }
+
+        .exchange-container h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .exchange-container p {
+            color: #c8c8c8;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #0d2a2e;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            flex: 1;
+            font-weight: bold;
+            color: #3ee96f;
+        }
+
+        .input-group select,
+        .input-group input {
+            flex: 2;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            background: #061b1e;
+            color: white;
+        }
+
+        .input-group input:disabled {
+            background: #022426;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 10px;
+            background: #ffdb00;
+            color: black;
+            padding: 18px 36px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 20px;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(255, 219, 0, 0.4);
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #f0c900;
+            box-shadow: 0 8px 25px rgba(255, 219, 0, 0.6);
+        }
+
+        .rate-info {
+            margin-top: 15px;
+            color: #3ee96f;
+            font-weight: bold;
+        }
+
+        #swapBtn {
+            margin: 10px auto;
+            display: block;
+            background: #3ee96f;
+            color: black;
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        #swapBtn:hover {
+            background: #2bc456;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" alt="logo">
+            Coin Flip
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="exchange.html">Start Exchange</a>
+            <a href="#">For Business</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Currency Exchange</h1>
+        <p>Convert your money instantly with live rates</p>
+    </section>
+
+    <!-- Exchange Box -->
+    <div class="exchange-container">
+        <h2>Convert Currency</h2>
+        <p>Select currencies and enter amount</p>
+
+        <div class="input-group">
+            <label for="fromCurrency">From:</label>
+            <select id="fromCurrency">
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+                <option value="JPY">JPY</option>
+                <option value="CHF">CHF</option>
+            </select>
+            <input type="number" id="fromAmount" placeholder="Amount" value="1">
+        </div>
+
+        <div class="input-group">
+            <label for="toCurrency">To:</label>
+            <select id="toCurrency">
+                <option value="EUR">EUR</option>
+                <option value="USD">USD</option>
+                <option value="GBP">GBP</option>
+                <option value="JPY">JPY</option>
+                <option value="CHF">CHF</option>
+            </select>
+            <input type="number" id="toAmount" placeholder="Converted Amount" disabled>
+        </div>
+
+        <button id="swapBtn">Swap Currencies</button>
+        <p class="rate-info" id="rateInfo"></p>
+    </div>
+
+    <script>
+        const API_KEY = "8d1ef50b6a349477a48216738ea8eb57";
+        const fromCurrency = document.getElementById('fromCurrency');
+        const toCurrency = document.getElementById('toCurrency');
+        const fromAmount = document.getElementById('fromAmount');
+        const toAmount = document.getElementById('toAmount');
+        const rateInfo = document.getElementById('rateInfo');
+        const swapBtn = document.getElementById('swapBtn');
+
+        let rates = {}; // speichert alle Kurse
+
+        // 1️⃣ Raten einmal laden
+        async function fetchRates() {
+            try {
+                const res = await fetch(`http://api.exchangeratesapi.io/v1/latest?access_key=${API_KEY}&format=1`);
+                const data = await res.json();
+                if (data.success) {
+                    rates = data.rates;
+                    rates[data.base] = 1; // Basiswährung auch hinzufügen
+                    convertCurrency();
+                } else {
+                    rateInfo.textContent = "Error loading rates";
+                }
+            } catch (err) {
+                console.error(err);
+                rateInfo.textContent = "Error fetching rates";
+            }
+        }
+
+        // 2️⃣ Umrechnung
+        function convertCurrency() {
+            const from = fromCurrency.value;
+            const to = toCurrency.value;
+            const amount = parseFloat(fromAmount.value);
+
+            if (!rates[from] || !rates[to]) return;
+
+            const converted = (amount / rates[from]) * rates[to];
+            toAmount.value = converted.toFixed(2);
+            rateInfo.textContent = `1 ${from} = ${(rates[to] / rates[from]).toFixed(4)} ${to}`;
+        }
+
+        // 3️⃣ Auto-convert
+        fromAmount.addEventListener('input', convertCurrency);
+        fromCurrency.addEventListener('change', convertCurrency);
+        toCurrency.addEventListener('change', convertCurrency);
+
+        // 4️⃣ Swap
+        swapBtn.addEventListener('click', () => {
+            const temp = fromCurrency.value;
+            fromCurrency.value = toCurrency.value;
+            toCurrency.value = temp;
+            convertCurrency();
+        });
+
+        // 5️⃣ Rates laden beim Start
+        fetchRates();
+    </script>
+
+</body>
+
+</html>

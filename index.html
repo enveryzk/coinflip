@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coin Flip</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: radial-gradient(circle at top, #0d1f24, #051214);
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            font-size: 22px;
+        }
+
+        .logo img {
+            width: 28px;
+            margin-right: 10px;
+        }
+
+        nav a {
+            margin: 0 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #3ee96f;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 85px;
+            font-weight: 800;
+            color: white;
+            letter-spacing: -2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            margin-top: 25px;
+            font-size: 20px;
+            color: #d3d3d3;
+        }
+
+        /* Coin Animation */
+        .coin {
+            position: absolute;
+            top: 435px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            width: 250px;
+            animation: float 3s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateX(-50%) translateY(0px);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(-30px);
+            }
+
+            100% {
+                transform: translateX(-50%) translateY(0px);
+            }
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 300px;
+            background: #ffdb00;
+            color: black;
+            padding: 18px 36px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 20px;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(255, 219, 0, 0.4);
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #f0c900;
+            box-shadow: 0 8px 25px rgba(255, 219, 0, 0.6);
+        }
+
+        /* Boxes */
+        .boxes {
+            display: flex;
+            justify-content: center;
+            margin-top: 80px;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            background: #0f2f32;
+            padding: 35px;
+            border-radius: 20px;
+            width: 320px;
+            text-align: left;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .box h3 {
+            margin: 0 0 18px 0;
+            font-size: 20px;
+        }
+
+        .box p {
+            color: #c8c8c8;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .discover {
+            display: inline-block;
+            margin-top: 20px;
+            color: #3ee96f;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .discover:hover {
+            color: #2bc456;
+        }
+
+        /* Augen */
+        .eye {
+            position: fixed;
+            width: 180px;
+            opacity: 0;
+            z-index: 0;
+            pointer-events: none;
+            transition: opacity 2s ease-in-out;
+        }
+
+        .eye.left {
+            top: 25%;
+            left: 15%;
+        }
+
+        .eye.right {
+            top: 25%;
+            right: 15%;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" alt="logo">
+            Coin Flip
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="exchange.html">Start Exchange</a>
+            <a href="#">For Business</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Exchange</h1>
+        <img class="coin" src="https://cdn-icons-png.flaticon.com/512/2769/2769230.png" alt="coin">
+        <p>We help you live carbon neutral</p>
+        <a href="exchange.html" class="btn">START EXCHANGE</a>
+    </section>
+
+    <!-- Boxes -->
+    <div class="boxes">
+        <div class="box">
+            <h3>Understand Emission</h3>
+            <p>Use our calculation powered by data from world bank to estimate your emission.</p>
+            <a href="#" class="discover">→ Discover More</a>
+        </div>
+        <div class="box">
+            <h3>Fund Initiatives</h3>
+            <p>Sign up and fund high-impact carbon offsetting & plastic recycling initiatives.</p>
+            <a href="#" class="discover">→ Discover More</a>
+        </div>
+    </div>
+
+    <script>
+        const coin = document.querySelector('.coin');
+        let clicks = 0;
+        let timer;
+
+        coin.addEventListener('click', () => {
+            clicks++;
+            clearTimeout(timer);
+
+            timer = setTimeout(() => {
+                if (clicks >= 3) {
+                    spawnEyes();
+                }
+                clicks = 0;
+            }, 400);
+        });
+
+        function spawnEyes() {
+            if (document.querySelector('.eye')) return;
+
+            const leftEye = document.createElement('img');
+            leftEye.src = "images/eye.gif"; // dein eigenes GIF hier
+            leftEye.classList.add('eye', 'left');
+
+            const rightEye = document.createElement('img');
+            rightEye.src = "images/eye.gif"; // dein eigenes GIF hier
+            rightEye.classList.add('eye', 'right');
+
+            document.body.appendChild(leftEye);
+            document.body.appendChild(rightEye);
+
+            setTimeout(() => {
+                leftEye.style.opacity = "0.35";
+                rightEye.style.opacity = "0.35";
+            }, 100);
+
+            setTimeout(() => {
+                leftEye.style.opacity = "0";
+                rightEye.style.opacity = "0";
+                setTimeout(() => {
+                    leftEye.remove();
+                    rightEye.remove();
+                }, 2000);
+            }, 5000);
+        }
+    </script>
+</body>
+
+</html>
